@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Light purple palette */
+    --background: 0.955 0.028 290;
+    --foreground: 0.145 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.145 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0 0;
+    --primary: 0.38 0.17 290;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.905 0.055 290;
+    --secondary-foreground: 0.38 0.17 290;
+    --muted: 0.93 0.035 290;
+    --muted-foreground: 0.52 0 0;
+    --accent: 0.905 0.055 290;
+    --accent-foreground: 0.38 0.17 290;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.93 0.04 290;
+    --input: 0.93 0.04 290;
+    --ring: 0.38 0.17 290;
+    --chart-1: 0.38 0.17 290;
+    --chart-2: 0.6 0.12 290;
+    --chart-3: 0.75 0.08 290;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.38 0.17 290;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.905 0.055 290;
+    --sidebar-accent-foreground: 0.38 0.17 290;
+    --sidebar-border: 0.93 0.04 290;
+    --sidebar-ring: 0.38 0.17 290;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  .formula-pill {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+}
+
+/* ==========================================
+   PRINT STYLES
+   ========================================== */
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only the printable chapter content */
+  .chapter-printable,
+  .chapter-printable * {
+    visibility: visible;
+  }
+
+  /* Position the printable area at top-left */
+  .chapter-printable {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    padding: 24px 32px;
+    box-sizing: border-box;
+  }
+
+  /* Hide nav tabs and interactive buttons in print */
+  .no-print,
+  .chapter-printable [role="tablist"],
+  .chapter-printable [data-ocid="chapter.print.button"],
+  .chapter-printable [data-ocid="chapter.toggle.button"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Show print-only sections */
+  .print-only {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Hide the tab panels (screen-only) */
+  [role="tabpanel"] {
+    display: none !important;
+  }
+
+  /* Chapter header styling */
+  .chapter-printable .bg-card {
+    background: white !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    padding: 16px 20px;
+  }
+
+  .chapter-printable h1 {
+    font-size: 22px !important;
+    color: #1a1a1a !important;
+    margin: 0 0 4px 0;
+  }
+
+  .chapter-printable p {
+    color: #555 !important;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  /* Print section headers */
+  .print-section {
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+  }
+
+  .print-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #3b1fa8;
+    border-bottom: 2px solid #c4b5fd;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  /* Notes list */
+  .print-list {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  .print-list li {
+    font-size: 11px;
+    color: #222;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+
+  /* Formula cards grid */
+  .print-formulas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .print-formula-card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    page-break-inside: avoid;
+    background: #faf8ff;
+  }
+
+  .print-formula-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #5b21b6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .print-formula-expr {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-bottom: 6px;
+  }
+
+  .print-formula-vars {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .print-formula-vars li {
+    font-size: 9px;
+    color: #555;
+    padding: 1px 0;
+  }
+
+  /* Concepts list */
+  .print-concepts {
+    list-style: disc;
+    padding-left: 20px;
+    columns: 2;
+    margin: 0;
+  }
+
+  .print-concepts li {
+    font-size: 11px;
+    color: #222;
+    margin-bottom: 3px;
+  }
+
+  /* SVG diagrams in print */
+  .print-section svg {
+    display: block;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  /* Page margins */
+  @page {
+    margin: 20mm 15mm;
+  }
+}
